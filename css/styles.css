@@ -1,0 +1,45 @@
+*{box-sizing:border-box}
+:root{font-family:Inter,Arial,sans-serif;color:#20232d}
+body{margin:0;padding:22px 14px 34px;background:#f2f4fa}
+.page{max-width:850px;margin:auto}
+.hero{text-align:center;margin:2px 0 19px}
+.hero h1{margin:0;color:#2878f6;font-size:clamp(20px,3.8vw,31px);font-weight:900;line-height:1.04;letter-spacing:-.4px}
+.hero p{font-size:9px;font-weight:800;margin:4px 0 0}
+.demo{width:min(100%,620px);height:130px;margin:0 auto 11px;padding:12px 12px 8px;border-radius:14px;background:rgba(255,255,255,.86);box-shadow:0 5px 18px rgba(43,61,113,.07);display:flex;align-items:center;flex-direction:column;justify-content:flex-start}
+.demo h2{font-size:clamp(10px,1.7vw,13px);font-weight:800;margin:0 0 9px}
+.basic-stage,.premium-stage{height:67px;display:grid;place-items:center;position:relative}
+.toggle-input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.basic-play-btn{width:48px;height:48px;border-radius:50%;background:linear-gradient(145deg,#fff,#f6f8ff);border:1px solid #e1e8fa;box-shadow:0 5px 12px rgba(46,93,194,.18),inset 0 1px 2px #fff;display:grid;place-items:center;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.basic-play-btn:hover{transform:scale(1.07);box-shadow:0 7px 16px rgba(46,93,194,.25),inset 0 1px 2px #fff}
+.play-icon{width:0;height:0;border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:12px solid #246cff;margin-left:3px}
+.pause-icon{display:none;gap:5px}
+.pause-icon i{width:4px;height:16px;border-radius:2px;background:#246cff}
+#basic-play:checked + .basic-play-btn .play-icon{display:none}
+#basic-play:checked + .basic-play-btn .pause-icon{display:flex}
+.toggle-input:focus-visible + label{outline:3px solid #8bb6ff;outline-offset:4px}
+.status{margin:1px 0 0;font-size:8px;color:#a0a5b1;min-height:10px}
+.premium-demo{height:130px}
+.premium-stage{height:70px}
+.premium-play-btn{position:relative;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#f8faff);border:1px solid #dce4f5;box-shadow:0 4px 12px rgba(38,82,167,.13),inset 0 1px 2px #fff;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.premium-play-btn:hover{transform:scale(1.06);box-shadow:0 6px 17px rgba(38,82,167,.2),inset 0 1px 2px #fff}
+.progress-ring{position:absolute;inset:-4px;width:66px;height:66px;transform:rotate(-90deg);overflow:visible}
+.ring-track,.ring-progress{fill:none;stroke-width:3}
+.ring-track{stroke:#e5eaf4}
+.ring-progress{stroke:#246cff;stroke-linecap:round;stroke-dasharray:276;stroke-dashoffset:276;transition:stroke-dashoffset .45s ease}
+.premium-control-icon{height:21px;display:flex;align-items:center;justify-content:center;gap:0;transition:gap .3s}
+.premium-control-icon .left,.premium-control-icon .right{display:block;width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:15px solid #246cff;transition:all .3s ease}
+#premium-play:checked + .premium-play-btn .ring-progress{stroke-dashoffset:0}
+#premium-play:checked + .premium-play-btn .premium-control-icon{gap:7px}
+#premium-play:checked + .premium-play-btn .premium-control-icon .left,
+#premium-play:checked + .premium-play-btn .premium-control-icon .right{width:5px;height:19px;border:0;border-radius:2px;background:#246cff}
+footer{text-align:center;color:#2878f6;font-size:clamp(14px,2.6vw,20px);font-weight:900;margin:18px 0}
+.code-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;max-width:850px;margin:17px auto 0}
+.code-window{background:#1e1e1e;color:#d4d4d4;min-width:0;overflow:hidden;border:1px solid #3e3e44}
+.window-head{height:22px;display:flex;align-items:center;gap:5px;padding:0 7px;position:relative}
+.window-head i{width:8px;height:8px;border-radius:50%;background:#ff5f57}.window-head i:nth-child(2){background:#ffbd2e}.window-head i:nth-child(3){background:#28c840}
+.window-head b{position:absolute;left:50%;transform:translateX(-50%);font-size:8px;color:#aaa}
+.code-window pre{margin:0;padding:7px;font:6.4px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.code-window em{font-style:normal;color:#a9d5ff}
+button:focus-visible,label:focus-visible{outline:2px solid #8bb6ff;outline-offset:3px}
+@media(max-width:560px){body{padding:18px 8px}.demo{height:125px}.code-grid{grid-template-columns:1fr}.code-window pre{font-size:7.3px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
